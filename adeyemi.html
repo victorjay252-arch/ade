@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://shopifypartnerhelpcenter.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify Compliance &amp; Growth — Advisor Dashboard</title>
+  
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/shopify-bag.png">
+  
+<!-- Tailwind (utility helpers) + Font Awesome -->
+<script src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/saved_resource"></script>
+<link rel="stylesheet" href="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link href="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/css2" rel="stylesheet">
+
+<style>
+:root{
+  --green:#5b843c;
+  --teal:#004c3f;
+  --muted:#6b7280;
+  --border:#48604e;
+  --bg:#f4f6f8;
+  --telegram:#0088cc;
+  
+  /* Shopify/Wix Brand Colors */
+  --shopify-green: #00A651;
+  --shopify-purple: #6C5CE7;
+  --shopify-navy: #202C5C;
+  --shopify-light: #F8F9FA;
+  --wix-blue: #0073E6;
+  --text-primary: #1A1A1A;
+  --text-secondary: #8B9299;
+  --surface: #FFFFFF;
+}
+
+/* Shopify/Wix Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--shopify-light);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.focus-ring:focus{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.15);
+  border-color: var(--shopify-green);
+}
+
+/* Shopify-style Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid #E1E5E9;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+/* Shopify-style Typography */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.shopify-heading {
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--shopify-green) 0%, var(--shopify-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shopify-style Buttons */
+.btn-shopify {
+  background: var(--shopify-green);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-shopify:hover {
+  background: #00954A;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 166, 81, 0.25);
+}
+
+.btn-shopify:active {
+  transform: translateY(0);
+}
+
+/* Wix-style Modern Buttons */
+.btn-wix {
+  background: var(--wix-blue);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-wix::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-wix:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-wix:hover {
+  background: #005BB5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 115, 230, 0.3);
+}
+
+/* Shopify-style Progress Steps */
+.step-dot{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #D1D5DB;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.step-dot.active{
+  background: var(--shopify-green);
+  color: white;
+  border-color: var(--shopify-green);
+  box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.1);
+}
+
+.step-line{
+  height: 2px;
+  background: #E5E7EB;
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.step-line.active{
+  background: var(--shopify-green);
+}
+
+/* Shopify-style Status Indicator */
+.status-shopify {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #15803D;
+  font-weight: 600;
+  position: relative;
+}
+
+.status-shopify::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #22C55E;
+  border-radius: 50%;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Shopify-style Service Cards */
+.service-shopify {
+  background: var(--surface);
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.service-shopify:hover {
+  border-color: var(--shopify-green);
+  box-shadow: 0 4px 16px rgba(0, 166, 81, 0.08);
+  transform: translateY(-1px);
+}
+
+.service-icon-shopify {
+  color: var(--shopify-green);
+  background: rgba(0, 166, 81, 0.1);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* Wix-style Success Cards */
+.success-wix {
+  background: var(--surface);
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+
+.success-wix:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+}
+
+.success-metric {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--shopify-green);
+  margin-bottom: 8px;
+}
+
+/* Shopify-style Ticker */
+.ticker-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%);
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: 16px 0;
+}
+
+.ticker {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker 25s linear infinite;
+  font-weight: 600;
+  color: var(--shopify-green);
+  font-size: 16px;
+}
+@keyframes ticker { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+
+/* Wix-style Modal */
+.modal-wix {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.modal-content-wix {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border: 1px solid #E5E7EB;
+}
+
+/* Shopify-style Inputs */
+.input-shopify {
+  border: 1.5px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  background: var(--surface);
+}
+
+.input-shopify:focus {
+  border-color: var(--shopify-green);
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.1);
+}
+
+/* Professional Profile Styling */
+.profile-professional {
+  position: relative;
+  border: 3px solid var(--shopify-green);
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--surface);
+}
+
+/* Shopify-style Loading */
+.loading-shopify {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #E5E7EB;
+  border-top: 4px solid var(--shopify-green);
+  border-radius: 50%;
+  animation: spin-shopify 1s linear infinite;
+}
+
+@keyframes spin-shopify {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media(max-width:640px){
+  .card { padding: 20px !important; }
+  #dashboard { padding: 16px !important; }
+  .grid { gap: 16px !important; }
+  .steps-scroll { overflow-x:auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  .steps-scroll::-webkit-scrollbar { display:none; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+}
+
+@media(min-width:1024px){ 
+  #dashboard{
+    padding: 40px 48px !important;
+    max-width: 1200px;
+  }
+
+  .card{
+    padding: 32px !important;
+  }
+
+  .grid{
+    gap: 32px !important;
+  }
+
+  .services-grid{
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+
+  .stories-grid{
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  section.max-w-5xl > div{
+    height:100%;
+  }
+}
+
+/* Animations */
+.animate-fade-in { 
+  animation: fadeIn 0.4s ease-out; 
+}
+
+@keyframes fadeIn { 
+  from{
+    opacity:0; 
+    transform:translateY(16px);
+  } 
+  to{
+    opacity:1; 
+    transform:translateY(0);
+  } 
+}
+
+.hidden { display: none !important; }
+
+/* Floating Widget Shopify Style */
+.widget-shopify {
+  background: var(--surface);
+  border: 1px solid #E1E5E9;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.widget-header-shopify {
+  background: linear-gradient(135deg, var(--shopify-green) 0%, #00954A 100%);
+  padding: 20px;
+}
+
+/* FAB Shopify Style */
+.fab-shopify {
+  background: var(--shopify-green);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 166, 81, 0.3);
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.fab-shopify:hover {
+  background: #00954A;
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0, 166, 81, 0.4);
+}
+
+/* Clean List Styling */
+.list-clean {
+  list-style: none;
+  padding: 0;
+}
+
+.list-clean li {
+  padding: 8px 0;
+  border-bottom: 1px solid #F3F4F6;
+  font-weight: 500;
+}
+
+.list-clean li:last-child {
+  border-bottom: none;
+}
+</style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-1{bottom:0.25rem}.right-1{right:0.25rem}.right-3{right:0.75rem}.top-3{top:0.75rem}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.-z-10{z-index:-10}.z-50{z-index:50}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mt-2{margin-top:0.5rem}.mt-8{margin-top:2rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mt-1{margin-top:0.25rem}.mt-6{margin-top:1.5rem}.mb-12{margin-bottom:3rem}.mt-10{margin-top:2.5rem}.mr-2{margin-right:0.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-24{height:6rem}.h-28{height:7rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-full{height:100%}.h-40{height:10rem}.h-12{height:3rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-24{width:6rem}.w-28{width:7rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.w-10{width:2.5rem}.w-12{width:3rem}.w-9{width:2.25rem}.w-80{width:20rem}.min-w-\[120px\]{min-width:120px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.gap-10{gap:2.5rem}.gap-8{gap:2rem}.gap-5{gap:1.25rem}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-t{border-top-width:1px}.border-\[var\(--green\)\]{border-color:var(--green)}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-t-transparent{border-top-color:transparent}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-opacity-50{--tw-bg-opacity:0.5}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-green-200{--tw-gradient-from:#bbf7d0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(187 247 208 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-500{--tw-gradient-from:#22c55e var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white\/20{--tw-gradient-from:rgb(255 255 255 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gray-900{--tw-gradient-from:#111827 var(--tw-gradient-from-position);--tw-gradient-to:rgb(17 24 39 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-400{--tw-gradient-from:#4ade80 var(--tw-gradient-from-position);--tw-gradient-to:rgb(74 222 128 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-500\/10{--tw-gradient-from:rgb(34 197 94 / 0.1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-500\/5{--tw-gradient-from:rgb(34 197 94 / 0.05) var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gray-800{--tw-gradient-to:rgb(31 41 55 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1f2937 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-200{--tw-gradient-to:#bfdbfe var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-blue-500\/10{--tw-gradient-to:rgb(59 130 246 / 0.1) var(--tw-gradient-to-position)}.to-blue-500\/5{--tw-gradient-to:rgb(59 130 246 / 0.05) var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-2{padding:0.5rem}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-16{padding-top:4rem;padding-bottom:4rem}.pl-6{padding-left:1.5rem}.pb-10{padding-bottom:2.5rem}.pt-16{padding-top:4rem}.pt-6{padding-top:1.5rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-2xl{--tw-blur:blur(40px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.delay-200{transition-delay:200ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.hover\:-translate-y-2:hover{--tw-translate-y:-0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-green-700:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.hover\:bg-pink-500:hover{--tw-bg-opacity:1;background-color:rgb(236 72 153 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-800:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:text-gray-800:hover{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.hover\:text-gray-300:hover{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-70:hover{opacity:0.7}.hover\:shadow-2xl:hover{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-green-200:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(187 247 208 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:h-32{height:8rem}.sm\:max-w-lg{max-width:32rem}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:max-w-2xl{max-width:42rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:p-8{padding:2rem}.md\:text-right{text-align:right}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}}</style></head>
+<body>
+
+<!-- Loading -->
+<section id="loading" class="min-h-screen flex items-center justify-center hidden" style="background: #ffffff;">
+  <div class="max-w-xl w-full p-6 text-center">
+    <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/shopify-bag.png" class="mx-auto h-14 mb-4" alt="Shopify">
+    <h1 class="text-2xl font-semibold text-gray-900">Connecting you with a Specialist</h1>
+    <p class="mt-2 text-gray-600">Preparing your secure session — this takes a moment.</p>
+  </div>
+</section>
+
+
+    <div class="relative mx-auto mt-8 w-28 h-28">
+      <div class="w-28 h-28 rounded-full border-4 border-gray-200"></div>
+      <div class="absolute inset-0 rounded-full border-4 border-[var(--green)] border-t-transparent animate-spin"></div>
+      <div id="pct" class="absolute inset-0 flex items-center justify-center font-medium text-white">100%</div>
+  </div>
+</div></section>
+
+<!-- Dashboard -->
+<main id="dashboard" class="max-w-7xl mx-auto py-8 px-6 space-y-8 bg-shopify-light min-h-screen">
+  
+  <!-- Shopify-style Header -->
+  <header class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/shopify-bag.png" alt="Shopify" class="h-10">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Shopify Support Advisor Portal</h1>
+          <p class="text-sm text-gray-600 font-medium">Helping merchants grow safely &amp; profitably</p>
+        </div>
+      </div>
+      <div class="status-shopify inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold pl-6"> 
+        Connected
+      </div>
+    </div>
+  </header>
+
+ <!-- Full-Screen Profile Card (Desktop Centered) -->
+<div class="w-full min-h-screen flex items-center justify-center bg-gray-50 px-6">
+  <aside class="relative w-full max-w-4xl p-8 rounded-2xl shadow-xl bg-white/90 backdrop-blur-md border border-gray-200 
+               hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 ease-out space-y-6">
+    <!-- Floating Glow Effect -->
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-br from-green-200 via-transparent to-blue-200 opacity-0 hover:opacity-70 blur-2xl transition duration-700"></div>
+
+    <!-- Profile -->
+    <div class="text-center animate-fadeIn">
+      <div class="w-24 h-24 mx-auto mb-4 relative">
+        <img src="./Shopify Compliance & Growth — Advisor Dashboard_files/shopify-bag.png" 
+     alt="Shopify" 
+     class="w-full h-full object-cover rounded-full border-4 border-white shadow-md">
+
+        <span class="absolute bottom-1 right-1 w-5 h-5 bg-green-500 border-2 border-white rounded-full animate-pulse"></span>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-900 flex items-center justify-center gap-2">
+        Oliver Kent
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6">
+          <path fill="#34B7F1" d="M12 2.25l2.317 1.178 2.567-.001 1.178 2.317 2.317 1.178-.001 2.567 1.178 2.317-1.178 2.317.001 2.567-2.317 1.178-1.178 2.317-2.567-.001L12 21.75l-2.317-1.178-2.567.001-1.178-2.317-2.317-1.178.001-2.567L2.25 12l1.178-2.317-.001-2.567 2.317-1.178L6.922 3.427l2.567.001L12 2.25z"></path>
+          <path fill="#fff" d="M10.6 14.6l-2.2-2.2 1.1-1.1 1.1 1.1 4.4-4.4 1.1 1.1-5.5 5.5z"></path>
+        </svg>
+      </h2>
+      <p class="text-sm text-gray-600 font-medium">Shopify Compliance &amp; Growth Specialist</p>
+    </div>
+
+    <!-- Bio -->
+    <p class="text-sm text-gray-700 leading-relaxed text-center max-w-2xl mx-auto animate-slideUp">
+      We help Shopify store owners resolve compliance challenges and unlock growth with tailored marketing, SEO, and performance optimization strategies. Share your case to get started.
+    </p>
+
+    <!-- Contact Buttons -->
+    <div class="space-y-3 max-w-md mx-auto">
+      <button id="waOpenBtn" class="relative w-full inline-flex items-center justify-center gap-3 py-3 rounded-lg font-semibold
+                   bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg hover:shadow-xl overflow-hidden group">
+        <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></span>
+        <i class="fa-brands fa-whatsapp"></i><span>Contact via WhatsApp</span>
+      </button>
+
+      <button onclick="openForm(&#39;telegram&#39;)" class="relative w-full inline-flex items-center justify-center gap-3 py-3 rounded-lg font-semibold
+                   bg-gradient-to-r from-sky-400 to-sky-600 text-white shadow-lg hover:shadow-xl overflow-hidden group">
+        <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></span>
+        <i class="fa-brands fa-telegram"></i><span>Contact via Telegram</span>
+      </button>
+
+      <button onclick="openForm(&#39;email&#39;)" class="relative w-full inline-flex items-center justify-center gap-3 py-3 rounded-lg font-semibold
+                   bg-gray-900 text-white shadow-lg hover:shadow-xl overflow-hidden group">
+        <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></span>
+        <i class="fa-solid fa-envelope"></i><span>Contact via Email</span>
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="bg-white/70 backdrop-blur-md p-4 rounded-xl border border-gray-200 shadow-sm animate-fadeIn delay-200 text-center">
+      <h4 class="text-sm font-bold text-gray-900 mb-2">Advisor Stats</h4>
+      <div class="text-sm text-gray-700 font-medium">
+        ⭐ Expert • 5+ years • 300+ stores helped • Rating 4.9/5
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Animations -->
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn { animation: fadeIn 0.8s ease forwards; }
+  .animate-slideUp { animation: slideUp 0.9s ease forwards; }
+  .delay-200 { animation-delay: 0.2s; }
+</style>
+ <!-- Premium Ticker with Pro Slideshow + Captions -->
+<section class="ticker-section">
+  <!-- Ticker text -->
+  <div class="ticker-wrapper">
+    <div class="ticker">
+      🚀 Boost your Shopify store performance! • ⚡ Resolve compliance issues instantly! • 📈 Increase your SEO visibility and sales! • 💡 Expert marketing guidance!
+    </div>
+  </div>
+
+      
+      <div class="hero-gallery__main-image">
+        <video src="https://www.charleagency.com/assets/videos/hero-video.mp4" autoplay="" muted="" loop="" playsinline=""></video>
+      </div>
+    
+  
+</section>
+<!-- End Hero Gallery -->
+
+
+
+    <!-- Right Column -->
+    <section class="lg:col-span-2 space-y-6">
+      
+      <!-- Services Section - Shopify Style -->
+      <div class="card p-8">
+        <h3 class="shopify-heading text-2xl mb-6">Services &amp; Benefits</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 services-grid">
+          <div class="service-shopify">
+            <div class="service-icon-shopify">
+              <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2 text-gray-900">Compliance &amp; Security</h4>
+            <p class="text-sm text-gray-600 leading-relaxed">Protect your store and payments with expert guidance.</p>
+          </div>
+          <div class="service-shopify">
+            <div class="service-icon-shopify">
+              <i class="fa-solid fa-bullhorn text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2 text-gray-900">Marketing &amp; Sales Growth</h4>
+            <p class="text-sm text-gray-600 leading-relaxed">Boost your revenue with tailored campaigns and strategies.</p>
+          </div>
+          <div class="service-shopify">
+            <div class="service-icon-shopify">
+              <i class="fa-solid fa-chart-line text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2 text-gray-900">SEO &amp; Store Visibility</h4>
+            <p class="text-sm text-gray-600 leading-relaxed">Improve search ranking and attract more customers.</p>
+          </div>
+          <div class="service-shopify">
+            <div class="service-icon-shopify">
+              <i class="fa-solid fa-gear text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2 text-gray-900">Shopify Best Practices</h4>
+            <p class="text-sm text-gray-600 leading-relaxed">Optimize your store operations and performance for success.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Section -->
+      <div class="card p-6">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-sm text-gray-500 font-medium uppercase tracking-wide">Ticket</div>
+            <div class="text-3xl font-bold shopify-heading">#S2780-DA921</div>
+          </div>
+          <div class="text-sm text-gray-600 text-right">
+            <div>Partner ID: <span class="font-bold text-gray-900">4401166</span></div>
+            <div class="mt-1">Status: <span class="text-green-700 font-bold">Active</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Progress Section -->
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="shopify-heading text-xl">Case Progress</h3>
+          <div id="progressLabel" class="text-sm bg-green-50 text-green-700 px-3 py-1 rounded-full font-semibold border border-green-200">Step 2 of 4</div>
+        </div>
+
+        <div class="steps-scroll flex items-center gap-2">
+          <div class="flex items-center gap-2 min-w-[120px]">
+            <div class="step-dot active">1</div>
+            <div class="text-sm ml-2 whitespace-nowrap font-medium">Case Created</div>
+          </div>
+          <div class="step-line flex-1 bg-gray-300 active"></div>
+          <div class="flex items-center gap-2 min-w-[120px]">
+            <div class="step-dot active">2</div>
+            <div class="text-sm ml-2 whitespace-nowrap font-medium">Advisor Assigned</div>
+          </div>
+          <div class="step-line flex-1 bg-gray-300"></div>
+          <div class="flex items-center gap-2 min-w-[120px]">
+            <div class="step-dot">3</div>
+            <div class="text-sm ml-2 whitespace-nowrap font-medium">Pending Review</div>
+          </div>
+          <div class="step-line flex-1 bg-gray-300"></div>
+          <div class="flex items-center gap-2 min-w-[120px]">
+            <div class="step-dot">4</div>
+            <div class="text-sm ml-2 whitespace-nowrap font-medium">Active</div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Recent Merchant Success Stories -->
+<div class="card p-8">
+  <h3 class="shopify-heading text-2xl mb-6">Recent Merchant Success Stories</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stories-grid">
+
+    <!-- Success Story 1 -->
+    <div class="success-wix">
+      <video class="w-full h-40 object-cover rounded-lg" autoplay="" muted="" loop="" playsinline="">
+        <source src="https://v1.pinimg.com/videos/mc/expMp4/d5/00/1f/d5001f1e9b700f8992c70aac15a2f245_t1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="p-6">
+        <div class="success-metric">+30% conversion</div>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Quick checkout fixes &amp; trust badges boosted conversions by 30% in 2 weeks for a wellness brand.
+        </p>
+      </div>
+    </div>
+
+    <!-- Success Story 2 -->
+    <div class="success-wix">
+      <video class="w-full h-40 object-cover rounded-lg" autoplay="" muted="" loop="" playsinline="">
+        <source src="https://v1.pinimg.com/videos/mc/expMp4/2f/a5/71/2fa571d90cddf28fb4656dac4f26468f_t1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="p-6">
+        <div class="success-metric">+45% organic traffic</div>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          SEO audit + metadata improvements increased organic visits by 45% in 60 days for a home goods store.
+        </p>
+      </div>
+    </div>
+
+    <!-- Success Story 3 -->
+    <div class="success-wix">
+      <video class="w-full h-40 object-cover rounded-lg" autoplay="" muted="" loop="" playsinline="">
+        <source src="https://v1.pinimg.com/videos/mc/expMp4/a4/d7/62/a4d762f9abc98aac436c0813e82773ec_t1.mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="p-6">
+        <div class="success-metric">+40% revenue</div>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          CRO &amp; ad funnel optimization scaled revenue 40% quarter-over-quarter for a fashion merchant.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      <!-- Case Study Section -->
+      <section class="max-w-5xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6">
+        <div class="success-wix p-6 flex flex-col gap-4">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/06e8b809c600ba78eab41d151ce309cc.jpg" alt="Conversion lift chart" class="w-full h-40 sm:h-32 object-cover rounded-xl">
+          <div>
+            <div class="success-metric text-lg">+30% Conversion Lift</div>
+            <p class="text-sm text-gray-600 leading-relaxed">Quick checkout fixes &amp; trust badges boosted conversions by 30% in 2 weeks.</p>
+          </div>
+        </div>
+        <div class="success-wix p-6 flex flex-col gap-4">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/e48fdf1b74b2471bf537193df06c01ac.jpg" alt="SEO visibility" class="w-full h-40 sm:h-32 object-cover rounded-xl">
+          <div>
+            <div class="success-metric text-lg">SEO &amp; Visibility Gains</div>
+            <p class="text-sm text-gray-600 leading-relaxed">SEO audit + metadata improvements increased organic visits by 45% in 60 days.</p>
+          </div>
+        </div>
+        <div class="success-wix p-6 flex flex-col gap-4">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/fbfa1dabc7dd0a3ceec42dd23e140a98.jpg" alt="Revenue growth graph" class="w-full h-40 sm:h-32 object-cover rounded-xl">
+          <div>
+            <div class="success-metric text-lg">Quarterly Revenue +40%</div>
+            <p class="text-sm text-gray-600 leading-relaxed">CRO &amp; ad funnel tweaks scaled revenue 40% quarter-over-quarter for a fashion merchant.</p>
+          </div>
+        </div>
+      </section>
+<!-- Comprehensive Store Growth Services -->
+<div class="card p-8">
+  <h3 class="shopify-heading text-2xl mb-4">Comprehensive Store Growth Services</h3>
+  <p class="text-base text-gray-700 mb-6 font-medium">
+    Our certified specialist network provides end-to-end merchant support:
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Service 1 -->
+    <button onclick="openModal(&#39;Store compliance audit &amp; policy review&#39;, &#39;$199&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Store compliance audit &amp; policy review</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Ensure your store meets Shopify and legal compliance standards.</p>
+      <div class="text-green-700 font-semibold">Starting at $199</div>
+    </button>
+
+    <!-- Service 2 -->
+    <button onclick="openModal(&#39;Technical SEO optimization &amp; site speed improvements&#39;, &#39;$299&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Technical SEO optimization &amp; site speed improvements</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Boost visibility and user experience with SEO + speed fixes.</p>
+      <div class="text-green-700 font-semibold">Starting at $299</div>
+    </button>
+
+    <!-- Service 3 -->
+    <button onclick="openModal(&#39;Conversion rate optimization &amp; A/B testing&#39;, &#39;$249&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Conversion rate optimization &amp; A/B testing</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Increase sales with data-driven CRO strategies.</p>
+      <div class="text-green-700 font-semibold">Starting at $249</div>
+    </button>
+
+    <!-- Service 4 -->
+    <button onclick="openModal(&#39;Shopify Plus migration &amp; custom development&#39;, &#39;$499&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Shopify Plus migration &amp; custom development</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Seamlessly migrate or customize your Shopify Plus store.</p>
+      <div class="text-green-700 font-semibold">Starting at $499</div>
+    </button>
+
+    <!-- Service 5 -->
+    <button onclick="openModal(&#39;Payment gateway optimization &amp; fraud prevention&#39;, &#39;$179&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Payment gateway optimization &amp; fraud prevention</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Protect revenue and optimize checkout for smooth transactions.</p>
+      <div class="text-green-700 font-semibold">Starting at $179</div>
+    </button>
+
+    <!-- Service 6 -->
+    <button onclick="openModal(&#39;Marketing automation &amp; customer retention strategies&#39;, &#39;$299&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Marketing automation &amp; customer retention strategies</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Engage customers and boost repeat sales with automation.</p>
+      <div class="text-green-700 font-semibold">Starting at $299</div>
+    </button>
+
+    <!-- Service 7 -->
+    <button onclick="openModal(&#39;App integration &amp; workflow optimization&#39;, &#39;$199&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">App integration &amp; workflow optimization</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Save time by integrating apps and automating tasks.</p>
+      <div class="text-green-700 font-semibold">Starting at $199</div>
+    </button>
+
+    <!-- Service 8 -->
+    <button onclick="openModal(&#39;Analytics setup &amp; performance monitoring&#39;, &#39;$159&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Analytics setup &amp; performance monitoring</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Track KPIs with accurate analytics and reporting.</p>
+      <div class="text-green-700 font-semibold">Starting at $159</div>
+    </button>
+
+    <!-- Service 9 -->
+    <button onclick="openModal(&#39;Security headers &amp; GDPR compliance implementation&#39;, &#39;$229&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">Security headers &amp; GDPR compliance implementation</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Ensure compliance and security with modern best practices.</p>
+      <div class="text-green-700 font-semibold">Starting at $229</div>
+    </button>
+
+    <!-- Service 10 -->
+    <button onclick="openModal(&#39;24/7 merchant support &amp; emergency response&#39;, &#39;$399&#39;)" class="block p-4 border rounded-xl hover:shadow-lg transition bg-white text-left w-full">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-check text-green-600 text-xs"></i>
+        </div>
+        <span class="text-gray-800 font-medium">24/7 merchant support &amp; emergency response</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">Get round-the-clock support and emergency fixes.</p>
+      <div class="text-green-700 font-semibold">Starting at $399</div>
+    </button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="serviceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative">
+    <!-- Close Button -->
+    <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800">
+      ✖
+    </button>
+    <!-- Dynamic Title -->
+    <h2 id="modalServiceTitle" class="text-xl font-semibold mb-1 text-gray-800"></h2>
+    <p id="modalServicePrice" class="text-green-700 font-medium mb-4"></p>
+
+    <!-- Form -->
+    <form id="serviceForm" class="space-y-4">
+      <input type="hidden" id="serviceName" name="service">
+      <input type="hidden" id="servicePrice" name="price">
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Name</label>
+        <input type="text" id="userName" class="w-full border rounded-lg p-2 focus:ring focus:ring-green-200" required="">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="userEmail" class="w-full border rounded-lg p-2 focus:ring focus:ring-green-200" required="">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Message</label>
+        <textarea id="userMessage" class="w-full border rounded-lg p-2 focus:ring focus:ring-green-200" rows="3"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+        Submit via WhatsApp
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ====== IMPORTANT ======
+  // Replace with your WhatsApp number in international format (no +, no leading zeros)
+  const phoneNumber = "12893683528"; // Example: Nigeria number
+
+  // open modal and populate service info
+  function openModal(serviceName, price) {
+    const modal = document.getElementById('serviceModal');
+    document.getElementById('modalServiceTitle').innerText = "Request: " + serviceName;
+    document.getElementById('modalServicePrice').innerText = price || "";
+    document.getElementById('serviceName').value = serviceName;
+    document.getElementById('servicePrice').value = price || "";
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.classList.add('overflow-hidden'); 
+    setTimeout(() => document.getElementById('userName').focus(), 80);
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('serviceModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  // close when clicking outside modal content
+  document.getElementById('serviceModal').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  // close on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !document.getElementById('serviceModal').classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+
+  // Handle form submit -> redirect to WhatsApp with prefilled message
+  document.getElementById('serviceForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const service = document.getElementById('serviceName').value.trim();
+    const price = document.getElementById('servicePrice').value.trim();
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const message = document.getElementById('userMessage').value.trim();
+
+    const whatsappMessage = [
+      "*Service Request*",
+      "",
+      `Service: ${service}`,
+      `Price: ${price}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Message: ${message || "-"}`,
+    ].join("\n");
+
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    closeModal();
+    window.open(url, "_blank");
+  });
+</script>
+
+
+
+  <!-- Pro Fading Images with Captions -->
+  <div class="fade-images">
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid1.webp" alt="Billionaire Boys Club">
+      <div class="caption">Billionaire Boys Club</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid5.webp" alt="Gray Nicolls Cricket">
+      <div class="caption">Gray Nicolls Cricket</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid6.webp" alt="CleanCo">
+      <div class="caption">CleanCo</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid9.webp" alt="RNLI">
+      <div class="caption">RNLI</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid10.webp" alt="Sunnamusk">
+      <div class="caption">Sunnamusk</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid14.webp" alt="Case furniture">
+      <div class="caption">Case Furniture</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid2.webp" alt="Cambridge Satchel">
+      <div class="caption">Cambridge Satchel</div>
+    </div>
+    <div class="image-slide active">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid4.webp" alt="Candy Kittens">
+      <div class="caption">Candy Kittens</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid7.webp" alt="Gilbert Rugby">
+      <div class="caption">Gilbert Rugby</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid8.webp" alt="Unndr">
+      <div class="caption">Unndr</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid13.webp" alt="Bio&amp;Me">
+      <div class="caption">Bio&amp;Me</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid11.webp" alt="Vollebak">
+      <div class="caption">Vollebak</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid3.webp" alt="111Skin">
+      <div class="caption">111Skin</div>
+    </div>
+    <div class="image-slide">
+      <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/grid12.webp" alt="Muc-Off">
+      <div class="caption">Muc-Off</div>
+    </div>
+  </div>
+</section>
+
+   <!-- Premium Horizontal Merchant Reviews -->
+<section class="relative bg-gray-50 py-16 px-6">
+  <!-- Background Glow -->
+  <div class="absolute inset-0 bg-gradient-to-r from-green-500/5 via-transparent to-blue-500/5 blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+      Merchant Success Stories
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Review 1 -->
+      <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-lg p-8 border border-gray-200 
+                  hover:shadow-2xl hover:-translate-y-2 transition duration-500 animate-fadeIn">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-6">
+          “Vertex guided us through a Shopify Plus migration with zero downtime. 
+          Our checkout experience is now faster, and revenue jumped 
+          <span class="font-semibold text-gray-900">40% in one quarter</span>. 
+          Their team’s professionalism is unmatched.”
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/74512116a58837c06d92abc54ed0c0c2.jpg" alt="Merchant" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+          <div>
+            <h4 class="font-semibold text-gray-900">Daniel Carter</h4>
+            <p class="text-xs text-gray-500">CEO, Trendify Apparel</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-lg p-8 border border-gray-200 
+                  hover:shadow-2xl hover:-translate-y-2 transition duration-500 animate-fadeIn delay-200">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-6">
+          “Thanks to Vertex’s SEO and conversion strategies, our 
+          organic traffic grew by <span class="font-semibold text-gray-900">50%</span> 
+          and customer retention improved. The insights were actionable and results-driven.”
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/60148c47284685edb02a8c236a407845.jpg" alt="Merchant" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+          <div>
+            <h4 class="font-semibold text-gray-900">Sophia Williams</h4>
+            <p class="text-xs text-gray-500">Founder, GlowWell Skincare</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-lg p-8 border border-gray-200 
+                  hover:shadow-2xl hover:-translate-y-2 transition duration-500 animate-fadeIn delay-400">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <i class="fa-solid fa-star text-yellow-400"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-6">
+          “We struggled with compliance issues until Vertex stepped in. 
+          Within weeks, our store was fully compliant, and we scaled ads 
+          safely — leading to a <span class="font-semibold text-gray-900">30% increase</span> 
+          in conversions. Truly a lifesaver.”
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/82a9fcf87248a1dfda617fcbac7d2c48.jpg" alt="Merchant" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+          <div>
+            <h4 class="font-semibold text-gray-900">Olivia Brown</h4>
+            <p class="text-xs text-gray-500">Co-founder, LuxeHome Decor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+   <!-- Premium Wix-Style Footer (No Newsletter) -->
+<footer class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-black text-gray-300 pt-16 pb-10 px-6">
+  <!-- Glow Effect -->
+  <div class="absolute inset-0 bg-gradient-to-r from-green-500/10 via-transparent to-blue-500/10 blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <!-- Brand -->
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center shadow-lg">
+          <span class="text-white font-bold text-lg">VD</span>
+        </div>
+        <h2 class="text-xl font-bold text-white">Vertex Dimension</h2>
+      </div>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        Helping Shopify merchants resolve compliance challenges and achieve sustainable growth with tailored strategies.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h3 class="text-white font-semibold text-lg mb-4">Services</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Compliance &amp; Audit</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">SEO Optimization</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Conversion Optimization</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Custom Development</a></li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div>
+      <h3 class="text-white font-semibold text-lg mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">About Us</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Careers</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Contact</a></li>
+        <li><a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-white transition">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="border-t border-gray-700 mt-10 pt-6 relative z-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <!-- Social Icons -->
+    <div class="flex gap-4">
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-800 hover:bg-green-500 transition">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-800 hover:bg-sky-400 transition">
+        <i class="fa-brands fa-twitter"></i>
+      </a>
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-800 hover:bg-pink-500 transition">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-800 hover:bg-blue-600 transition">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+    </div>
+
+    <!-- Legal -->
+    <div class="text-xs text-gray-500 text-center md:text-right">
+      © 2025 Vertex Dimension. All rights reserved. | 
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-gray-300">Terms</a> · 
+      <a href="https://shopifypartnerhelpcenter.netlify.app/#" class="hover:text-gray-300">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+
+<style>
+/* Layout wrapper */
+.ticker-section {
+  max-width: 1200px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* Premium ticker bar */
+.ticker-wrapper {
+  overflow: hidden;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  white-space: nowrap;
+  border-radius: 40px;
+  padding: 14px 0;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.ticker {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker 25s linear infinite;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Pro fading slideshow */
+.fade-images {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.image-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out, transform 6s ease;
+}
+
+.image-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+
+.image-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.image-slide.active img {
+  transform: scale(1);
+}
+
+/* Captions */
+.caption {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  z-index: 4;
+}
+
+.image-slide.active .caption {
+  opacity: 1;
+}
+
+/* Gradient overlay */
+.fade-images::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.5));
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 20px;
+}
+</style>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".image-slide");
+
+function showNextImage() {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}
+
+setInterval(showNextImage, 5000); // 5s per slide
+</script>
+ <!-- END grid -->
+</main>
+
+<!-- Modal Contact Form -->
+<div id="modal" class="fixed inset-0 hidden items-center justify-center z-50 px-3 sm:px-4">
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+
+  <!-- Modal Box -->
+  <div class="relative w-full max-w-sm sm:max-w-lg md:max-w-2xl bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+    
+    <!-- Scrollable Content -->
+    <div class="overflow-y-auto p-4 sm:p-6 md:p-8">
+      <!-- Header -->
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">Contact Advisor</h3>
+          <div class="text-xs sm:text-sm text-gray-600 mt-1">
+            Ticket <span id="ticketRef" class="font-bold text-gray-900">#S2780-DA921</span>
+          </div>
+        </div>
+        <button aria-label="Close" id="modalCloseBtn" class="text-gray-500 hover:text-gray-800 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+          <i class="fa-solid fa-xmark text-lg md:text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-5">
+        <input type="hidden" id="methodField">
+
+        <!-- Grid Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Ticket ID</label>
+            <input id="ticketInput" type="text" value="#S2780-DA921" readonly="" class="w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Store URL</label>
+            <input id="storeInput" type="text" placeholder="yourstore.myshopify.com" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Email address</label>
+            <input id="emailInput" type="email" required="" placeholder="you@example.com" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Issue type</label>
+            <select id="issueInput" required="" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <option value="">Select an issue</option>
+              <option>Compliance Warning</option>
+              <option>Checkout or Payment Issues</option>
+              <option>Store Visibility / SEO</option>
+              <option>Salers permit</option>
+              <option>Low sales</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Your name</label>
+          <input id="nameInput" type="text" required="" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+        </div>
+
+        <!-- Message -->
+        <div class="pb-20"> <!-- padding bottom so content doesn't clash with sticky footer -->
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
+          <textarea id="messageInput" rows="4" required="" placeholder="Summary of the issue..." class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+        </div>
+      </form>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="sticky bottom-0 bg-white border-t border-gray-200 flex items-center justify-end gap-3 px-4 sm:px-6 py-3 shadow-sm">
+      <button type="button" id="cancelBtn" class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-lg border border-gray-300 font-medium text-sm hover:bg-gray-50 transition-colors">
+        Cancel
+      </button>
+      <button id="submitBtn" type="submit" form="contactForm" class="px-6 py-2 sm:px-8 sm:py-2.5 rounded-lg bg-indigo-600 text-white font-semibold text-sm shadow hover:bg-indigo-700 transition-colors inline-flex items-center gap-2">
+        <span class="label">Submit</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating WhatsApp/Telegram/Email Widget -->
+<div id="whatsappPopup" class="fixed bottom-20 right-6 w-80 hidden z-50">
+  <div class="widget-shopify animate-fade-in">
+    <div class="widget-header-shopify text-white flex items-center gap-4">
+      <img id="waStaffImg" src="./Shopify Compliance &amp; Growth — Advisor Dashboard_files/80" alt="Advisor" class="w-12 h-12 rounded-full border-2 border-white">
+      <div class="flex-1">
+        <div class="font-bold text-lg">Juan Manuel</div>
+        <div class="text-sm opacity-90">Shopify Compliance &amp; Growth Specialist</div>
+      </div>
+      <button id="waCloseBtn" class="text-white/90 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="p-6 text-sm text-gray-700 leading-relaxed">
+      👋 Hi — We help you with compliance, payments, SEO, marketing &amp; sales. Start a chat and I'll guide you through.
+    </div>
+    <div class="px-6 pb-6 space-y-3">
+      <a href="https://wa.me/12899573588" target="_blank" class="w-full block btn-shopify text-white py-3 rounded-lg text-center font-semibold">
+        <i class="fa-brands fa-whatsapp mr-2"></i> Start Chat
+      </a>
+      <a href="https://t.me/thevertexdimensions" target="_blank" class="w-full block btn-wix text-white py-3 rounded-lg text-center font-semibold">
+        <i class="fa-brands fa-telegram mr-2"></i> Message (Telegram)
+      </a>
+      <a href="mailto:oliver.kfromshopify@gmail.com" class="w-full block bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-lg text-center font-semibold transition-colors">
+        <i class="fa-solid fa-envelope mr-2"></i> Send Email
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Trigger Button -->
+<button id="waTriggerBtn" class="fab-shopify fixed bottom-6 right-6 z-50 text-white">
+  <i class="fa-brands fa-whatsapp text-2xl"></i>
+</button>
+
+<script>
+// Loading animation
+const loading = document.getElementById('loading');
+const dashboard = document.getElementById('dashboard');
+const pct = document.getElementById('pct');
+let value = 0;
+const t = setInterval(()=>{
+  value = Math.min(100,value + Math.floor(Math.random()*7)+3);
+  pct.textContent = value + '%';
+  if(value>=100){
+    clearInterval(t);
+    loading.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+  }
+},110);
+
+// Modal & widgets
+const modal = document.getElementById('modal');
+const contactForm = document.getElementById('contactForm');
+const methodField = document.getElementById('methodField');
+const waPopup = document.getElementById('whatsappPopup');
+
+document.getElementById('waTriggerBtn').addEventListener('click', ()=> waPopup.classList.toggle('hidden'));
+document.getElementById('waCloseBtn').addEventListener('click', ()=> waPopup.classList.add('hidden'));
+document.getElementById('waOpenBtn').addEventListener('click', ()=> openForm('whatsapp'));
+document.getElementById('cancelBtn').addEventListener('click', ()=> closeForm());
+document.getElementById('modalCloseBtn').addEventListener('click', ()=> closeForm());
+
+function openForm(method){
+  methodField.value = method;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+function closeForm(){
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  contactForm.reset();
+}
+
+// Submission
+function handleSubmit(e){
+  e.preventDefault();
+  const method = methodField.value;
+  const ticket = document.getElementById('ticketInput').value;
+  const store = document.getElementById('storeInput').value;
+  const email = document.getElementById('emailInput').value;
+  const issue = document.getElementById('issueInput').value;
+  const name = document.getElementById('nameInput').value;
+  const message = document.getElementById('messageInput').value;
+  let url='';
+  const body = encodeURIComponent(
+    'Ticket: ' + ticket + '\n' +
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Store: ' + store + '\n' +
+    'Issue: ' + issue + '\n' +
+    'Message: ' + message
+  );
+
+  if(method==='whatsapp') url='https://wa.me/12893683528?text=' + body;
+  else if(method==='telegram') url='https://t.me/thevertexdimensions'; // <- TELEGRAM LINK
+  else if(method==='email') url='mailto:oliver.kfromshopify?subject=Support Request&body=' + body;
+
+  window.open(url,'_blank');
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
